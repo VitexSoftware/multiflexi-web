@@ -259,7 +259,15 @@ class CredentialForm extends SecureForm
             }
 
             try {
-                $box->addItem(self::availabilityPanel($credtypeHelper->checkAvailability()));
+                $result = $credtypeHelper->checkAvailability();
+
+                // An explicit check refreshes the shared cache the executor
+                // gate and the requirement badges read (spoje#20887).
+                if ($result->state !== \MultiFlexi\CredentialState::Unknown && $result->ttl > 0) {
+                    (new \MultiFlexi\CredentialAvailabilityCache())->store((int) $kredenc->getMyKey(), $result);
+                }
+
+                $box->addItem(self::availabilityPanel($result));
             } catch (\Throwable $exc) {
                 error_log(sprintf('Credential availability check failed (id=%d): %s', (int) $kredenc->getMyKey(), $exc->getMessage()));
                 $box->addItem(new DivTag('🔴 '._('Availability check failed'), ['class' => 'alert alert-danger mt-2']));

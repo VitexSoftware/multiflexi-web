@@ -70,7 +70,9 @@ class RuntemplateRequirementsChoser extends \Ease\Html\DivTag
                     $prototype = $cred->getCredentialType()?->getPrototype();
 
                     if ($prototype) {
-                        $result = $prototype->checkAvailability();
+                        // Shared cache: the live check runs only after the stored
+                        // result's ttl expired, not on every render (spoje#20887).
+                        $result = (new \MultiFlexi\CredentialAvailabilityCache())->check($cred);
                         $badgeStyle = match ($result->state) {
                             \MultiFlexi\CredentialState::Available => 'success',
                             \MultiFlexi\CredentialState::Degraded => 'warning',
@@ -87,7 +89,7 @@ class RuntemplateRequirementsChoser extends \Ease\Html\DivTag
                         };
                         $widget->addItem(new \Ease\Html\SpanTag(
                             $badgeIcon.' '.$result->state->value,
-                            ['class' => 'badge badge-'.$badgeStyle.' mt-1', 'title' => $result->message ?: $result->state->value],
+                            ['class' => 'badge badge-'.$badgeStyle.' mt-1', 'title' => ($result->message ?: $result->state->value).($result->checkedAt ? ' ('.date('Y-m-d H:i', $result->checkedAt).')' : '')],
                         ));
                     }
                 }

@@ -1,3 +1,11 @@
+multiflexi-web (2.3.3) unstable; urgency=medium
+
+  * Credential requirement badges read the shared
+    CredentialAvailabilityCache instead of probing on every render; an
+    explicit availability check refreshes it (spoje#20887).
+
+ -- vitex <info@vitexsoftware.cz>  Wed, 02 Dec 2026 18:46:07 +0100
+
 multiflexi-web (2.3.2) unstable; urgency=medium
 
   * Public image endpoints for Node-RED identity icons: companylogo.php,

@@ -11,7 +11,7 @@ Multi-Arch: foreign
 Architecture: all
 Depends: ${misc:Depends},
  multiflexi-common (>= 2.3.4),
- php-vitexsoftware-multiflexi-core,
+ php-vitexsoftware-multiflexi-core (>= 2.13.0~),
  php-vitexsoftware-ease-html-widgets (>=1.1.1),
  php-vitexsoftware-ease-bootstrap4-widgets (>=1.7),
  php-goat1000-svggraph,
