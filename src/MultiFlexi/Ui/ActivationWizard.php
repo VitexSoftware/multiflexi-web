@@ -1067,6 +1067,8 @@ EOD,
                 $rawValue = \is_bool($value) ? ($value ? 'true' : 'false') : (string) $value;
 
                 return new \Ease\Html\DivTag(BoolFieldWidget::toggle($fieldName, $rawValue));
+            case 'multiset':
+                return PillBox::forField($field, $fieldName, (string) ($value ?? $field->getDefaultValue() ?? ''), ['class' => 'form-control']);
             case 'password':
                 return new \Ease\Html\InputTag($fieldName, $value, ['type' => 'password', 'class' => 'form-control']);
             case 'int':

@@ -24,6 +24,31 @@ namespace MultiFlexi\Ui;
  */
 class PillBox extends \Ease\Html\InputTextTag
 {
+    /**
+     * PillBox for a "multiset" config field with localized option labels.
+     *
+     * @param array<string, mixed> $properties
+     */
+    public static function forField(\MultiFlexi\ConfigField $field, string $name, $value, array $properties = []): self
+    {
+        $lang = (string) setlocale(\LC_MESSAGES, '0');
+        $available = [];
+
+        foreach (array_keys($field->getOptions()) as $optionValue) {
+            $optionValue = (string) $optionValue;
+            $available[] = [
+                'id' => $optionValue,
+                'name' => $field->getOptionLabel($optionValue, $lang),
+                'description' => $field->getOptionDescription($optionValue, $lang),
+            ];
+        }
+
+        WebPage::singleton()->includeJavaScript('js/selectize.min.js');
+        WebPage::singleton()->includeCss('css/selectize.bootstrap4.css');
+
+        return new self($name, $available, \MultiFlexi\ConfigField::splitValues($value), $properties);
+    }
+
     public function __construct(
         $name,
         $valuesAvailble,
@@ -51,6 +76,7 @@ EOD.$this->getTagID().<<<'EOD'
                 labelField: 'name',
                 searchField: 'name',
                 persist: true,
+                render: { option: function(item, escape) { return '<div>' + escape(item.name) + (item.description ? ' <small class="text-muted">' + escape(item.description) + '</small>' : '') + '</div>'; } },
                 create: false,
                 delimiter: ',',
                 options:

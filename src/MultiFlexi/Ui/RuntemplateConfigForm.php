@@ -95,7 +95,7 @@ CSS);
 
             // Allowed values of a "set" field; fall back to the definition file
             // for applications imported before the conffield options column existed.
-            if ($field->getType() === 'set' && $field->getOptions() === [] && !empty($optionsOf[$fieldName])) {
+            if (\in_array($field->getType(), ['set', 'multiset'], true) && $field->getOptions() === [] && !empty($optionsOf[$fieldName])) {
                 $field->setOptions($optionsOf[$fieldName]);
             }
 
@@ -121,6 +121,14 @@ CSS);
             if ($field->getType() === 'bool') {
                 $toggleAttrs = $isDisabled ? ['disabled' => 'disabled'] : [];
                 $input = new \Ease\Html\DivTag(BoolFieldWidget::toggle($fieldName, $value, $toggleAttrs));
+            } elseif ($field->getType() === 'multiset' && $field->getOptions() !== []) {
+                $selectedValues = (string) ($value ?? '');
+
+                if ($selectedValues === '') {
+                    $selectedValues = (string) ($field->getDefaultValue() ?? '');
+                }
+
+                $input = PillBox::forField($field, $fieldName, $selectedValues, $isDisabled ? ['disabled' => 'disabled'] : []);
             } elseif ($field->getType() === 'set' && $field->getOptions() !== []) {
                 $selected = (string) ($value ?? '');
 
@@ -128,7 +136,11 @@ CSS);
                     $selected = (string) ($field->getDefaultValue() ?? '');
                 }
 
-                $choices = $field->getOptions();
+                $choices = [];
+
+                foreach (array_keys($field->getOptions()) as $optionValue) {
+                    $choices[(string) $optionValue] = $field->getOptionLabel((string) $optionValue, (string) setlocale(\LC_MESSAGES, '0'));
+                }
 
                 if ($selected !== '' && !\array_key_exists($selected, $choices)) {
                     $choices[$selected] = $selected;

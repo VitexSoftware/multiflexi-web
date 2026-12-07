@@ -95,6 +95,15 @@ CSS);
                         }
 
                         break;
+                    case 'multiset':
+                        $multiValue = WebPage::isPosted() ? WebPage::getRequestValue($code) : ($field->getValue() ?? $field->getDefaultValue());
+                        $formGroup = $this->addInput(
+                            PillBox::forField($field, $code, (string) $multiValue),
+                            $field->getDescription(),
+                        );
+                        self::addFieldFlags($formGroup, $field);
+
+                        break;
                     case 'bool':
                         $boolValue = WebPage::isPosted() ? WebPage::getRequestValue($code) : $field->getValue();
                         $formGroup = $this->addInput(
