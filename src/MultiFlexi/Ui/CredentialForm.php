@@ -121,7 +121,7 @@ class CredentialForm extends SecureForm
 
                 foreach ($runtlUsing as $runtemplateData) {
                     $linkProperties['title'] = $runtemplateData['name'];
-                    $lastJobInfo = $jobber->listingQuery()->select(['id', 'exitcode'], true)->where(['company_id' => $runtemplateData['company_id'], 'app_id' => $runtemplateData['app_id']])->order('id DESC')->limit(1)->fetchAll();
+                    $lastJobInfo = $jobber->listingQuery()->select(['id', 'exitcode'], true)->where(['runtemplate_id' => $runtemplateData['runtemplate_id']])->order('id DESC')->limit(1)->fetchAll();
 
                     if ($lastJobInfo) {
                         $companyAppStatus = new ATag('job.php?id='.$lastJobInfo[0]['id'], new ExitCode($lastJobInfo[0]['exitcode'], ['style' => 'font-size: 1.0em; font-family: monospace;']), ['class' => 'btn btn-inverse btn-sm']);
@@ -234,9 +234,15 @@ class CredentialForm extends SecureForm
 
         $credtypeHelper = (new CredentialType($typeId))->getPrototype();
 
-        if (!$credtypeHelper || class_exists('MultiFlexi\\Ui\\CredentialType\\'.\Ease\Functions::baseClassName($credtypeHelper))) {
+        if (!$credtypeHelper || !method_exists($credtypeHelper, 'checkAvailability')) {
             return null;
         }
+
+        // A credential type UI helper (e.g. the RaiffeisenBank certificate
+        // panel) renders the stored result itself.
+        $hasUiHelper = class_exists('MultiFlexi\\Ui\\CredentialType\\'.\Ease\Functions::baseClassName($credtypeHelper));
+        $cache = class_exists('\\MultiFlexi\\CredentialAvailabilityCache') ? new \MultiFlexi\CredentialAvailabilityCache() : null;
+        $credentialId = (int) $kredenc->getMyKey();
 
         $box = new DivTag(null, ['class' => 'mt-3']);
         $box->addItem(new SecureForm(['action' => 'credential.php', 'method' => 'POST'], [
@@ -267,10 +273,25 @@ class CredentialForm extends SecureForm
                     (new \MultiFlexi\CredentialAvailabilityCache())->store((int) $kredenc->getMyKey(), $result);
                 }
 
+                // Unknown from here usually means the web server (www-data) may
+                // not read the credential's secret (e.g. a certificate owned by
+                // the multiflexi user): let the background check redo it.
+                if ($result->state === \MultiFlexi\CredentialState::Unknown && $cache !== null && method_exists($cache, 'invalidate')) {
+                    $cache->invalidate($credentialId);
+                    $box->addItem(new DivTag(_('The web server cannot verify this credential itself; the background credential check will re-check it shortly.'), ['class' => 'alert alert-info mt-2']));
+                }
+
                 $box->addItem(self::availabilityPanel($result));
             } catch (\Throwable $exc) {
                 error_log(sprintf('Credential availability check failed (id=%d): %s', (int) $kredenc->getMyKey(), $exc->getMessage()));
                 $box->addItem(new DivTag('🔴 '._('Availability check failed'), ['class' => 'alert alert-danger mt-2']));
+            }
+        } elseif ($hasUiHelper === false && $cache !== null && method_exists($cache, 'last')) {
+            $last = $cache->last($credentialId);
+
+            if ($last !== null) {
+                $box->addItem(self::availabilityPanel($last));
+                $box->addItem(new \Ease\Html\SmallTag(sprintf(_('Last checked %s'), date('Y-m-d H:i:s', $last->checkedAt)), ['class' => 'text-muted']));
             }
         }
 
@@ -306,6 +327,10 @@ class CredentialForm extends SecureForm
             $dl = new \Ease\Html\DlTag(null, ['class' => 'row mt-1']);
 
             foreach ($result->details as $k => $v) {
+                if (str_starts_with((string) $k, 'cert_')) {
+                    continue; // certificate metadata, rendered by the credential type panel
+                }
+
                 $dl->addItem(new \Ease\Html\DtTag((string) $k, ['class' => 'col-sm-4']));
                 $dl->addItem(new \Ease\Html\DdTag((string) $v, ['class' => 'col-sm-8']));
             }
