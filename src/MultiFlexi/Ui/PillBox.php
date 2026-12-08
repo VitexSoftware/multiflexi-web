@@ -44,6 +44,7 @@ class PillBox extends \Ease\Html\InputTextTag
         }
 
         WebPage::singleton()->includeJavaScript('js/selectize.min.js');
+        WebPage::singleton()->includeCss('css/selectize.css');
         WebPage::singleton()->includeCss('css/selectize.bootstrap4.css');
 
         return new self($name, $available, \MultiFlexi\ConfigField::splitValues($value), $properties);
