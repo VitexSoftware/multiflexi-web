@@ -72,6 +72,7 @@ $(document).ready(function() {
 EOD.$this->getTagID().<<<'EOD'
 ').selectize({
                 plugins: ['remove_button'],
+                copyClassesToDropdown: false,
                 valueField: 'id',
                 maxOptions: 10000,
                 labelField: 'name',
