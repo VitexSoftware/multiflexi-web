@@ -94,7 +94,7 @@ class DBDataTable extends \Ease\Html\TableTag
         $this->includeJavaScript('js/selectize.min.js');
         $this->includeCss('css/selectize.css');
         $this->includeCss('css/selectize.bootstrap4.css');
-        $this->setTagClass('table table-bordered');
+        $this->setTagClass('table table-bordered table-hover table-sm');
         $this->includeJavaScript('assets/Buttons-1.5.6/js/dataTables.buttons.js');
         $this->includeJavaScript('assets/Buttons-1.5.6/js/buttons.bootstrap4.min.js');
         $this->includeCss('assets/Buttons-1.5.6/css/buttons.bootstrap4.min.css');

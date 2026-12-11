@@ -138,7 +138,7 @@ class ApplicationInfo extends Panel
         }
 
         return new \Ease\Html\DivTag([
-            new \Ease\Html\SmallTag($icon.' '.$label, ['class' => 'text-muted d-block font-weight-bold text-uppercase small']),
+            new \Ease\Html\SmallTag($icon.' '.$label, ['class' => 'text-muted d-block font-weight-bold small']),
             new \Ease\Html\DivTag($value, ['class' => 'mb-3 font-weight-normal']),
         ]);
     }

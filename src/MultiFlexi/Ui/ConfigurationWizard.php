@@ -34,7 +34,7 @@ class ConfigurationWizard extends Wizard
         $this->company = $company;
         $footer = new \Ease\TWB4\ProgressBar($this->getStepPercent(), $this->getStepPercent().'% '.$this->getStepLabel(), 'progress-bar-striped progress-bar-animated bg-info');
         $body = new \Ease\TWB4\Row();
-        $body->addColumn(2, new \Ease\Html\DivTag('🧙🏻‍♂️', ['style' => 'font-size: 220px; background: linear-gradient(90deg, rgba(2,0,36,1) 0%, rgba(12,121,9,1) 35%, rgba(0,212,255,1) 100%); height: 100%']));
+        $body->addColumn(2, new \Ease\Html\DivTag(new \Ease\TWB4\Widgets\FaIcon('magic'), ['style' => 'font-size: 96px; color: var(--brand); text-align: center; padding: 1rem;']));
         $body->addColumn(10, $this->getStepBody());
         parent::__construct(_('Configuration Wizard').': '.$this->getStepLabel(), 'inverse', $body, $footer);
     }

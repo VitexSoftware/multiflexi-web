@@ -51,7 +51,7 @@ class MainMenu extends \Ease\Html\DivTag
             $this->credentialsMenuEnabled($nav);
 
             if (empty($companies)) {
-                \MultiFlexi\User::singleton()->addStatusMessage('🏭 '._('No company registered yet. Please register one.'), 'warning');
+                \MultiFlexi\User::singleton()->addStatusMessage(_('No company registered yet. Please register one.'), 'warning');
             }
 
             if (empty($servers) && empty($customers) && empty($companies)) { // All empty yet
@@ -66,7 +66,7 @@ class MainMenu extends \Ease\Html\DivTag
                     if (\count($customers) && empty($companies)) {
                         \MultiFlexi\User::singleton()->addStatusMessage(_('No company registered yet. Please register one.'), 'warning');
                         $this->customersMenuEnabled($nav, $customers);
-                        $nav->addMenuItem(new \Ease\TWB4\LinkButton('companysetup.php', '🏭 '._('Companies'), 'warning'), 'right');
+                        $nav->addMenuItem(new \Ease\TWB4\LinkButton('companysetup.php', '<i class="fas fa-industry" aria-hidden="true"></i>&nbsp;'._('Companies'), 'warning'), 'right');
                     } else { // We Got All
                         //                        $this->customersMenuEnabled($nav, $customers);
                         $this->companiesMenuEnabled($nav, $companies);
@@ -76,7 +76,7 @@ class MainMenu extends \Ease\Html\DivTag
 
             if (empty($apps)) {
                 \MultiFlexi\User::singleton()->addStatusMessage(_('No application registered yet. Please register one.'), 'warning');
-                $nav->addMenuItem(new \Ease\TWB4\LinkButton('app.php', '<img width=30 src=images/apps.svg> '._('Applications'), 'warning'), 'right');
+                $nav->addMenuItem(new \Ease\TWB4\LinkButton('app.php', '<img src=images/apps.svg alt=""> '._('Applications'), 'warning'), 'right');
             } else {
                 $this->appsMenuEnabled($nav, $apps);
             }
@@ -85,12 +85,12 @@ class MainMenu extends \Ease\Html\DivTag
             $this->adminMenuEnabled($nav);
             // $nav->addMenuItem(new \Ease\Html\ATag('logs.php', '<img height=30 src=images/log.svg> ' . _('Logs')), 'right');
 
-            $nav->addDropDownMenu('<img height=30 src=images/log.svg> '._('Logs'), [
-                'logs.php' => '📖&nbsp;'._('System'),
-                'jobs.php' => '🏁&nbsp;'._('Jobs'),
-                'task-dashboard.php' => '📋&nbsp;'._('Tasks'),
-                'queue.php' => '⏳&nbsp;'._('Job queue'),
-                'dashboard.php' => '📋&nbsp;'._('Dashboard'),
+            $nav->addDropDownMenu('<img src=images/log.svg alt=""> '._('Logs'), [
+                'logs.php' => '<i class="fas fa-book" aria-hidden="true"></i>&nbsp;'._('System'),
+                'jobs.php' => '<i class="fas fa-flag" aria-hidden="true"></i>&nbsp;'._('Jobs'),
+                'task-dashboard.php' => '<i class="fas fa-clipboard-list" aria-hidden="true"></i>&nbsp;'._('Tasks'),
+                'queue.php' => '<i class="fas fa-hourglass-half" aria-hidden="true"></i>&nbsp;'._('Job queue'),
+                'dashboard.php' => '<i class="fas fa-tachometer-alt" aria-hidden="true"></i>&nbsp;'._('Dashboard'),
             ]);
 
             $this->integrationsMenuEnabled($nav);
@@ -105,7 +105,7 @@ class MainMenu extends \Ease\Html\DivTag
             ];
             $nav->addDropDownMenu(new \Ease\TWB4\Widgets\FaIcon('user-shield').' '._('Privacy'), $privacyMenu);
 
-            $nav->addMenuItem(new \Ease\Html\ATag('logout.php', '<img height=30 src=images/application-exit.svg> '._('Sign Off')), 'right');
+            $nav->addMenuItem(new \Ease\Html\ATag('logout.php', '<img src=images/application-exit.svg alt=""> '._('Sign Off')), 'right');
 
             if (\MultiFlexi\Runner::isServiceActive('multiflexi-scheduler.service') === false) {
                 WebPage::singleton()->addStatusMessage(_('My Scheduler systemd service is not running. Consider `systemctl start multiflexi-scheduler`'), 'warning');
@@ -130,18 +130,18 @@ class MainMenu extends \Ease\Html\DivTag
     public function appsMenuEnabled($nav, $apps): void
     {
         $appsMenu = [
-            'app.php' => '🧩'._('Register Application'),
+            'app.php' => '<i class="fas fa-puzzle-piece" aria-hidden="true"></i>&nbsp;'._('Register Application'),
         ];
 
         if (!empty($apps)) {
-            $appsMenu['apps.php'] = '🧩'._('Application list');
+            $appsMenu['apps.php'] = '<i class="fas fa-list" aria-hidden="true"></i>&nbsp;'._('Application list');
         }
 
-        $appsMenu['activation-wizard.php'] = '🧙'._('Activation Wizard');
-        $appsMenu['runtemplates.php'] = '⚗️'._('RunTemplates');
+        $appsMenu['activation-wizard.php'] = '<i class="fas fa-magic" aria-hidden="true"></i>&nbsp;'._('Activation Wizard');
+        $appsMenu['runtemplates.php'] = '<i class="fas fa-flask" aria-hidden="true"></i>&nbsp;'._('RunTemplates');
 
         $nav->addDropDownMenu(
-            '<img width=30 src=images/apps.svg> '._('Applications'),
+            '<img src=images/apps.svg alt=""> '._('Applications'),
             $appsMenu,
         );
     }
@@ -154,12 +154,12 @@ class MainMenu extends \Ease\Html\DivTag
     public function eventsMenuEnabled($nav): void
     {
         $eventsMenu = [
-            'eventsource.php' => '📡 '._('New Event Source'),
-            'eventsources.php' => '📡 '._('Event Sources'),
-            'eventrule.php' => '📏 '._('New Event Rule'),
-            'eventrules.php' => '📏 '._('Event Rules'),
+            'eventsource.php' => '<i class="fas fa-broadcast-tower" aria-hidden="true"></i>&nbsp;'._('New Event Source'),
+            'eventsources.php' => '<i class="fas fa-broadcast-tower" aria-hidden="true"></i>&nbsp;'._('Event Sources'),
+            'eventrule.php' => '<i class="fas fa-ruler" aria-hidden="true"></i>&nbsp;'._('New Event Rule'),
+            'eventrules.php' => '<i class="fas fa-ruler" aria-hidden="true"></i>&nbsp;'._('Event Rules'),
         ];
-        $nav->addDropDownMenu('⚡ '._('Events'), $eventsMenu);
+        $nav->addDropDownMenu('<i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;'._('Events'), $eventsMenu);
     }
 
     /**
@@ -203,14 +203,14 @@ class MainMenu extends \Ease\Html\DivTag
      */
     public function credentialsMenuEnabled($nav): void
     {
-        $credentialsMenu = ['credential.php' => '🔏 '._('Register new Credential')];
-        $credentialsMenu['credentials.php'] = '🔒 '._('Credentials Listing');
-        $credentialsMenu['credentialtype.php'] = '🔏 '._('Register new Credential Type');
-        $credentialsMenu['credentialtypes.php'] = '🔒 '._('Credential types listing');
-        $credentialsMenu['credentialprototype.php'] = '📋 '._('New Credential Prototype');
-        $credentialsMenu['credentialprototypes.php'] = '📋 '._('Credential Prototypes');
-        $credentialsMenu['credential-wizard.php'] = '🧙'._('Credential Wizard');
-        $nav->addDropDownMenu('<img width=30 src=images/vault.svg> '._('Credentials'), $credentialsMenu);
+        $credentialsMenu = ['credential.php' => '<i class="fas fa-key" aria-hidden="true"></i>&nbsp;'._('Register new Credential')];
+        $credentialsMenu['credentials.php'] = '<i class="fas fa-lock" aria-hidden="true"></i>&nbsp;'._('Credentials Listing');
+        $credentialsMenu['credentialtype.php'] = '<i class="fas fa-key" aria-hidden="true"></i>&nbsp;'._('Register new Credential Type');
+        $credentialsMenu['credentialtypes.php'] = '<i class="fas fa-lock" aria-hidden="true"></i>&nbsp;'._('Credential types listing');
+        $credentialsMenu['credentialprototype.php'] = '<i class="fas fa-clipboard-list" aria-hidden="true"></i>&nbsp;'._('New Credential Prototype');
+        $credentialsMenu['credentialprototypes.php'] = '<i class="fas fa-clipboard-list" aria-hidden="true"></i>&nbsp;'._('Credential Prototypes');
+        $credentialsMenu['credential-wizard.php'] = '<i class="fas fa-magic" aria-hidden="true"></i>&nbsp;'._('Credential Wizard');
+        $nav->addDropDownMenu('<img src=images/vault.svg alt=""> '._('Credentials'), $credentialsMenu);
     }
 
     /**
@@ -222,7 +222,7 @@ class MainMenu extends \Ease\Html\DivTag
     public function companiesMenuEnabled($nav, $companies): void
     {
         $nav->addDropDownMenu(
-            '<img width=30 src=images/company.svg> '._('Companies'),
+            '<img src=images/company.svg alt=""> '._('Companies'),
             array_merge(['companysetup.php' => _('New Company')], ['' => ''], ['companies.php' => _('Listing')], $companies),
         );
     }
@@ -232,7 +232,7 @@ class MainMenu extends \Ease\Html\DivTag
      */
     public function companiesMenuDisabled($nav): void
     {
-        $nav->addMenuItem(new \Ease\TWB4\LinkButton('companysetup.php', '<img width=30 src=images/company.svg> '._('Companies'), 'warning', ['class' => 'nav-link']));
+        $nav->addMenuItem(new \Ease\TWB4\LinkButton('companysetup.php', '<img src=images/company.svg alt=""> '._('Companies'), 'warning', ['class' => 'nav-link']));
     }
 
     /**
@@ -243,7 +243,7 @@ class MainMenu extends \Ease\Html\DivTag
     {
         $customersMenu = ['customer.php' => _('New Customer')];
         $nav->addDropDownMenu(
-            '<img width=30 src=images/customer.svg> '._('Customers'),
+            '<img src=images/customer.svg alt=""> '._('Customers'),
             array_merge($customersMenu, ['' => ''], $customers),
         );
     }
@@ -253,7 +253,7 @@ class MainMenu extends \Ease\Html\DivTag
      */
     public function customersMenuDisabled($nav): void
     {
-        $nav->addMenuItem(new \Ease\Html\ATag('#', '<img width=30 src=images/customer.svg> '._('Customers'), ['class' => 'nav-link disabled']));
+        $nav->addMenuItem(new \Ease\Html\ATag('#', '<img src=images/customer.svg alt=""> '._('Customers'), ['class' => 'nav-link disabled']));
     }
 
     /**
@@ -262,16 +262,16 @@ class MainMenu extends \Ease\Html\DivTag
     public function adminMenuEnabled($nav): void
     {
         $nav->addDropDownMenu(
-            '<img width=30 src=images/system-users.svg> '._('Admin'),
+            '<img src=images/system-users.svg alt=""> '._('Admin'),
             array_merge([
-                'createaccount.php' => '🤬&nbsp;'._('New Admin'),
-                'createuser.php' => '👤&nbsp;'._('New User Account'),
-                'envmods.php' => '🌦️&nbsp;'._('Environment Modules'),
-                'actionmodules.php' => '🤖&nbsp;'._('Actions'),
-                'executors.php' => '🚀&nbsp;'._('Executors'),
-                'credtypes.php' => '🔐&nbsp;'._('Credential Type helpers'),
-                'data-retention-admin.php' => '🗂️&nbsp;'._('Data Retention Management'),
-                'admin-deletion-requests.php' => '🗑️&nbsp;'._('Deletion Requests'),
+                'createaccount.php' => '<i class="fas fa-user-shield" aria-hidden="true"></i>&nbsp;'._('New Admin'),
+                'createuser.php' => '<i class="fas fa-user" aria-hidden="true"></i>&nbsp;'._('New User Account'),
+                'envmods.php' => '<i class="fas fa-cloud-sun" aria-hidden="true"></i>&nbsp;'._('Environment Modules'),
+                'actionmodules.php' => '<i class="fas fa-robot" aria-hidden="true"></i>&nbsp;'._('Actions'),
+                'executors.php' => '<i class="fas fa-rocket" aria-hidden="true"></i>&nbsp;'._('Executors'),
+                'credtypes.php' => '<i class="fas fa-key" aria-hidden="true"></i>&nbsp;'._('Credential Type helpers'),
+                'data-retention-admin.php' => '<i class="fas fa-folder-open" aria-hidden="true"></i>&nbsp;'._('Data Retention Management'),
+                'admin-deletion-requests.php' => '<i class="fas fa-trash" aria-hidden="true"></i>&nbsp;'._('Deletion Requests'),
                 '' => '',
                 'users.php' => new \Ease\TWB4\Widgets\FaIcon('list').'&nbsp;'._('Users'),
             ], $this->getMenuList(\Ease\Shared::user())),
@@ -291,12 +291,12 @@ class MainMenu extends \Ease\Html\DivTag
 
 #smdrag { height: 8px;
           background-image:  url( images/slidehandle.png );
-          background-color: #ccc;
+          background-color: var(--surface-2);
           background-repeat: no-repeat;
           background-position: top center;
           cursor: ns-resize;
 }
-#smdrag:hover { background-color: #f5ad66; }
+#smdrag:hover { background-color: var(--brand-soft); }
 
 
 EOD);

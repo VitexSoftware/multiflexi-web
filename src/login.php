@@ -167,16 +167,16 @@ WebPage::singleton()->container->addItem($loginFace);
 $loginRow = new Row();
 $infoColumn = $loginRow->addItem(new Col(4));
 
-$infoBlock = $infoColumn->addItem(new ImgTag('images/project-logo.svg', _('Logo'), ['style' => 'width: 150%']));
+$infoBlock = $infoColumn->addItem(new ImgTag('images/project-logo.svg', _('Logo'), ['style' => 'display: block; margin: 0 auto 1.5rem; max-width: 220px; width: 100%;']));
 $infoBlock->addItem(new DivTag(_('Welcome to MultiFlexi'), ['style' => 'text-align: center;']));
 
 $loginColumn = $loginRow->addItem(new Col(4));
 
-$submit = new SubmitButton('🚪&nbsp;'._('Sign in'), 'success btn-lg btn-block', ['id' => 'signinbutton']);
+$submit = new SubmitButton('<i class="fas fa-sign-in-alt" aria-hidden="true"></i>&nbsp;'._('Sign in'), 'success btn-lg btn-block', ['id' => 'signinbutton']);
 
 $submitRow = new Row();
 $submitRow->addColumn(6, $submit);
-$submitRow->addColumn(6, new LinkButton('passwordrecovery.php', '🔑&nbsp;'._('Password recovery'), 'warning btn-block', ['title' => _('Recover your password'), 'id' => 'passwordrecoverybutton']));
+$submitRow->addColumn(6, new LinkButton('passwordrecovery.php', _('Password recovery'), 'link btn-block', ['title' => _('Recover your password'), 'id' => 'passwordrecoverybutton']));
 
 $loginPanel = new Panel(
     new ImgTag('images/project-logo.svg', 'logo', ['width' => 20]),

@@ -125,7 +125,7 @@ class RunTemplateStatsCards extends \Ease\TWB4\Row
         $chartsRow->addTagClass('mt-3');
         $chartsRow->addColumn(8, new \MultiFlexi\Ui\RunTemplateJobsLastMonthChart($this->runtemplate, ['style' => 'width: 100%;']), 'md', ['class' => 'p-2 border-top']);
         $chartsRow->addColumn(4, [
-            new \Ease\Html\H5Tag(_('Recent Jobs Visualization'), ['class' => 'mb-2 font-weight-bold text-muted text-uppercase small']),
+            new \Ease\Html\H5Tag(_('Recent Jobs Visualization'), ['class' => 'mb-2 font-weight-bold text-muted small']),
             new \MultiFlexi\Ui\JobGraphWidget($this->runtemplate),
         ], 'md', ['class' => 'p-2 border-top']);
 

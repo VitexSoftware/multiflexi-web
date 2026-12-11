@@ -66,13 +66,13 @@ class RunTemplatePanel extends \Ease\TWB4\Panel
         $delayChooser = new \MultiFlexi\Ui\DelayChooser($runtemplateId.'_delay', $delayChoosen, ['id' => $runtemplateId.'_delay', 'checked' => 'true', 'data-runtemplate' => $runtemplateId]);
         $executorChooser = new AppExecutorSelect($runtemplate->getApplication(), [], (string) $runtemplate->getDataValue('executor'), ['id' => $runtemplateId.'_executor', 'data-runtemplate' => $runtemplateId]);
 
-        $scheduleButton = new \Ease\TWB4\LinkButton('schedule.php?id='.$runtemplateId, [_('Schedule Launch').'&nbsp;&nbsp;', new \Ease\Html\ImgTag('images/multiflexi-schedule.svg', _('Launch'), ['height' => '30px'])], 'info btn-lg w-100');
+        $scheduleButton = new \Ease\TWB4\LinkButton('schedule.php?id='.$runtemplateId, [_('Schedule Launch').'&nbsp;&nbsp;', new \Ease\Html\ImgTag('images/multiflexi-schedule.svg', _('Launch'), ['height' => '30px'])], 'outline-primary btn-lg w-100');
         $scheduleButton->addTagClass('text-white d-flex align-items-center justify-content-center shadow-sm');
-        $scheduleButton->setTagProperties(['style' => 'background-color: #f49a9a; border-color: #f49a9a; color: white !important;']);
+        $scheduleButton->setTagProperties([]);
 
         $launchButton = new \Ease\TWB4\LinkButton('schedule.php?id='.$runtemplateId.'&when=now&executor=Native', [_('Launch now').'&nbsp;&nbsp;', new \Ease\Html\ImgTag('images/multiflexi-execute.svg', _('Launch'), ['height' => '30px'])], 'primary btn-lg w-100');
         $launchButton->addTagClass('text-white d-flex align-items-center justify-content-center shadow-sm mb-1');
-        $launchButton->setTagProperties(['style' => 'background-color: #7bc2af; border-color: #7bc2af; color: white !important;']);
+        $launchButton->setTagProperties([]);
 
         // Launch/schedule buttons follow the "active" switch: the server-rendered state is
         // set here, JavaScript (see #enabler handler) keeps it in sync when the switch moves.
@@ -116,7 +116,7 @@ class RunTemplatePanel extends \Ease\TWB4\Panel
         $logoCol->addTagClass('text-center my-auto');
 
         $titleCol = $headerRow->addColumn(4, [
-            new \Ease\Html\SmallTag(\MultiFlexi\LocalizedApplication::nameOf($this->runtemplate->getApplication()), ['class' => 'text-muted d-block font-weight-bold text-uppercase small']),
+            new \Ease\Html\SmallTag(\MultiFlexi\LocalizedApplication::nameOf($this->runtemplate->getApplication()), ['class' => 'text-muted d-block small']),
             $nameInput,
             $noteInput,
         ]);
@@ -124,7 +124,7 @@ class RunTemplatePanel extends \Ease\TWB4\Panel
 
         $statusCol = $headerRow->addColumn(3, [
             new \Ease\Html\DivTag([
-                new \Ease\Html\SmallTag(_('Status'), ['class' => 'font-weight-bold text-muted text-uppercase d-block mb-1 small']),
+                new \Ease\Html\SmallTag(_('Status'), ['class' => 'font-weight-bold text-muted d-block mb-1 small']),
                 new \Ease\TWB4\Widgets\Toggle('active', $runtemplate->getDataValue('active') ? true : false, $runtemplate->getDataValue('active') ? 'false' : 'true', [
                     'title' => $runtemplate->getDataValue('active') ? _('Enabled') : _('Disabled'),
                     'data-runtemplate' => $runtemplateId,

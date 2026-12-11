@@ -40,7 +40,7 @@ class CompanyAppsBar extends \Ease\Html\DivTag
         foreach ($companyApps as $companyApp) {
             $appName = !empty($companyApp['name_localized']) ? $companyApp['name_localized'] : $companyApp['name'];
             $appDescription = !empty($companyApp['description_localized']) ? $companyApp['description_localized'] : $companyApp['description'];
-            $companyAppCard = new \Ease\TWB4\Card(new \Ease\Html\ATag('companyapp.php?company_id='.$company->getMyKey().'&app_id='.$companyApp['id'], new \Ease\Html\ImgTag('appimage.php?uuid='.$companyApp['uuid'], $appName, ['title' => $appDescription, 'class' => 'card-img-top', 'width' => '150', 'height' => '150', 'style' => 'padding: 5px; margin: 5px;max-height: 150px;max-width: 150px;object-fit: contain;'])), ['style' => 'width: 10rem; min-width: 120px;']);
+            $companyAppCard = new \Ease\TWB4\Card(new \Ease\Html\ATag('companyapp.php?company_id='.$company->getMyKey().'&app_id='.$companyApp['id'], new \Ease\Html\ImgTag('appimage.php?uuid='.$companyApp['uuid'], $appName, ['title' => $appDescription, 'class' => 'card-img-top', 'width' => '64', 'height' => '64', 'style' => 'padding: 5px; margin: 5px;max-height: 64px;max-width: 64px;object-fit: contain;'])), ['style' => 'width: 10rem; min-width: 120px;']);
             $companyAppCard->addTagClass('text-center');
             // Get last executed job (begin is not null)
             $lastJobInfo = $jobber->listingQuery()

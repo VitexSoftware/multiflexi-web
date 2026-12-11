@@ -153,8 +153,8 @@ class EnvironmentEditor extends \Ease\Html\TableTag
     overflow: hidden;
 }
 .environment-editor-table thead {
-    background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
-    color: white;
+    background: var(--brand);
+    color: var(--surface);
 }
 .environment-editor-table thead th {
     border: none;
@@ -165,8 +165,7 @@ class EnvironmentEditor extends \Ease\Html\TableTag
     transition: all 0.2s ease;
 }
 .env-row:hover {
-    background-color: #f8f9fa !important;
-    transform: translateX(2px);
+    background-color: var(--surface-2) !important;
 }
 .editable {
     text-decoration: none;

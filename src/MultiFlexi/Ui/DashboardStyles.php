@@ -49,11 +49,13 @@ class DashboardStyles
     padding: 1.5rem;
 }
 .card-title {
-    font-size: 0.9rem;
-    text-transform: uppercase;
-    letter-spacing: 0.5px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0;
     margin-bottom: 0.5rem;
-    opacity: 0.9;
+    opacity: 1;
+    text-transform: none;
+    color: var(--muted);
 }
 .display-4 {
     font-size: 2.5rem;
