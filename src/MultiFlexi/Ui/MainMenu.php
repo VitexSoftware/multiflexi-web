@@ -158,6 +158,7 @@ class MainMenu extends \Ease\Html\DivTag
             'eventsources.php' => '<i class="fas fa-broadcast-tower" aria-hidden="true"></i>&nbsp;'._('Event Sources'),
             'eventrule.php' => '<i class="fas fa-ruler" aria-hidden="true"></i>&nbsp;'._('New Event Rule'),
             'eventrules.php' => '<i class="fas fa-ruler" aria-hidden="true"></i>&nbsp;'._('Event Rules'),
+            'flows.php' => '<i class="fas fa-project-diagram" aria-hidden="true"></i>&nbsp;'._('Flows'),
         ];
         $nav->addDropDownMenu('<i class="fas fa-bolt" aria-hidden="true"></i>&nbsp;'._('Events'), $eventsMenu);
     }
