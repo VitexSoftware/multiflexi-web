@@ -20,12 +20,18 @@ require_once './init.php';
 WebPage::singleton()->onlyForLogged();
 $results = new \Ease\Html\UlTag();
 
-$searchTerm = \Ease\WebPage::getRequestValue('search');
-$what = \Ease\WebPage::getRequestValue('what');
+$searchTerm = (string) \Ease\WebPage::getRequestValue('search');
+$what = (string) \Ease\WebPage::getRequestValue('what');
+
+if ($what === '') {
+    $what = 'all';
+}
 
 if (str_starts_with($searchTerm, '#')) {
     $searchTerm = substr($searchTerm, 1);
 }
+
+$hasSearchTerm = $searchTerm !== '';
 
 function addResultItem($results, $url, $label, $column, $content): void
 {
@@ -34,7 +40,7 @@ function addResultItem($results, $url, $label, $column, $content): void
 
 $foundItems = [];
 
-if ($what === 'all' || $what === 'RunTemplate') {
+if ($hasSearchTerm && ($what === 'all' || $what === 'RunTemplate')) {
     $runTemplater = new \MultiFlexi\RunTemplate();
     $runtemplatesFound = $runTemplater->listingQuery()->where('name LIKE "%'.$searchTerm.'%"')->whereOr(['id' => $searchTerm]);
 
@@ -46,7 +52,7 @@ if ($what === 'all' || $what === 'RunTemplate') {
     }
 }
 
-if ($what === 'all' || $what === 'Application') {
+if ($hasSearchTerm && ($what === 'all' || $what === 'Application')) {
     $apper = new \MultiFlexi\Application();
     $appsFound = $apper->listingQuery()->where('name LIKE "%'.$searchTerm.'%"')->whereOr('executable LIKE "%'.$searchTerm.'%"')->whereOr('uuid', $searchTerm)->whereOr(['id' => $searchTerm]);
 
@@ -69,7 +75,7 @@ if ($what === 'all' || $what === 'Application') {
     }
 }
 
-if ($what === 'all' || $what === 'Company') {
+if ($hasSearchTerm && ($what === 'all' || $what === 'Company')) {
     $companer = new \MultiFlexi\Company();
     $companyFound = $companer->listingQuery()->where('name LIKE "%'.$searchTerm.'%"')->whereOr(['id' => $searchTerm]);
 
@@ -81,16 +87,21 @@ if ($what === 'all' || $what === 'Company') {
     }
 }
 
-if ($what === 'all' || $what === 'Job') {
+if ($hasSearchTerm && ($what === 'all' || $what === 'Job')) {
     $jobber = new \MultiFlexi\Job();
     $outputLines = new \MultiFlexi\JobOutputLine();
 
     // Search job output via job_output_lines (stdout/stderr columns no longer exist on job table)
-    $matchingJobIds = $outputLines->getFluentPDO()
-        ->from('job_output_lines')
-        ->select(null)->select('DISTINCT job_id')
-        ->where('line LIKE ?', '%'.$searchTerm.'%')
-        ->fetchAll(\PDO::FETCH_COLUMN);
+    // FluentPDO::fetchAll() expects an index column name, not a PDO fetch mode.
+    // Passing \PDO::FETCH_COLUMN crashes with "strpos(): Argument #1 ($haystack) must be of type string, int given".
+    $matchingJobIds = array_column(
+        $outputLines->getFluentPDO()
+            ->from('job_output_lines')
+            ->select(null)->select('DISTINCT job_id')
+            ->where('line LIKE ?', '%'.$searchTerm.'%')
+            ->fetchAll(),
+        'job_id'
+    );
 
     if (is_numeric($searchTerm)) {
         $matchingJobIds[] = (int) $searchTerm;
@@ -125,7 +136,7 @@ if ($what === 'all' || $what === 'Job') {
     }
 }
 
-if ($what === 'all' || $what === 'Credential') {
+if ($hasSearchTerm && ($what === 'all' || $what === 'Credential')) {
     $credentor = new \MultiFlexi\Credential();
     $credentialsFound = $credentor->listingQuery()->where('name LIKE "%'.$searchTerm.'%"')->whereOr(['id' => $searchTerm]);
 
